@@ -17,16 +17,14 @@ class Game {
   }
 
   registerEvents() {
-    // Используем keydown, так как он срабатывает мгновенно при нажатии
     document.addEventListener('keydown', (event) => {
-    // 1. Получаем символ из кода клавиши через fromCharCode
-    // Используем event.which или event.keyCode
-      const enteredSymbol = String.fromCharCode(event.which);
+      // 1. Получаем символ напрямую через event.key
+      const enteredSymbol = event.key;
 
-    // 2. Извлекаем текстовое содержимое из DOM-элемента currentSymbol
+      // 2. Извлекаем текстовое содержимое ожидаемого символа
       const expectedSymbol = this.currentSymbol.textContent;
 
-    // 3, 4, 5. Сравниваем, приводя оба к одному регистру (например, к верхнему)
+      // 3. Сравниваем, приводя к одному регистру
       if (enteredSymbol.toUpperCase() === expectedSymbol.toUpperCase()) {
         this.success();
       } else {
